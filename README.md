@@ -1,69 +1,167 @@
-# HomeValue AI — Customer Website + Admin Dashboard
+# 🏡 HomeValue AI – Smart House Price Prediction & Home Design Planner
 
-A Flask + SQLite starter project for new-home budget planning, existing-property renovation enquiries, multi-image design inspiration, customer accounts and a private admin dashboard.
+An AI-powered web application that helps users explore house price predictions, plan construction budgets, and discover interior design ideas based on their preferences and budget.
 
-## Features
-- Public customer website with guest browsing (no account required to explore or submit an enquiry).
-- Customer register/login, optional Google OAuth sign-in (requires your Google OAuth credentials), and a private **My Enquiries** page for enquiries submitted while logged in.
-- New property planning: property type, location, BHK, area and customer-entered total budget.
-- Budget allocation across construction materials/work categories, with a description of typical materials and an indicative amount per category.
-- Existing property: renovation/redesign request or a cautious property-value enquiry (no invented market valuation).
-- Traditional, Modern, Minimalist and Luxury design gallery with multiple images per room category.
-- Private admin login, enquiry list and status updates.
-- SQLite database created automatically as `homevalue.db`.
+## ✨ Features
 
-## Run on Windows / VS Code
-1. Extract the ZIP.
-2. Open the extracted `HomeValue_AI` folder in VS Code.
-3. Open Terminal → New Terminal.
-4. Run:
+### 🏠 House Price Prediction
+- Predict estimated house prices using property details.
+- Explore property-related information.
+- Get an indicative estimate to support decision-making.
 
-```powershell
+### 💰 Smart Budget Planning
+- Plan a budget for new home construction.
+- View category-wise budget allocation.
+- Explore commonly used construction materials.
+- Understand estimated expenses for different construction activities.
+
+### 🎨 Home Design & Renovation
+- Explore design references for different rooms.
+- Browse Traditional, Modern, Minimalist, and Luxury styles.
+- View multiple design inspirations for bedrooms, kitchens, living rooms, bathrooms, and more.
+- Plan renovation based on your selected budget.
+
+### 👤 Customer Features
+- Browse the website as a guest.
+- Register and log in using email and password.
+- Submit property and renovation enquiries.
+- View enquiry history when logged in.
+
+### 🔐 Admin Dashboard
+- Secure admin login.
+- View customer enquiries and contact details.
+- Track enquiry status.
+- Manage enquiries through the dashboard.
+
+## 🛠️ Technologies Used
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Python, Flask
+- **Database:** SQLite
+- **Authentication:** Flask sessions, Authlib (Google OAuth setup required)
+- **Machine Learning:** Python, Scikit-learn (model asset included)
+
+## 📁 Project Structure
+
+```text
+HomeValue_AI/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+├── house_price_model.pkl
+├── house_price_predictions.csv
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── result.html
+│   ├── gallery.html
+│   ├── auth.html
+│   ├── admin.html
+│   ├── admin_login.html
+│   ├── my_enquiries.html
+│   ├── contact.html
+│   └── about.html
+│
+└── static/
+    ├── style.css
+    └── script.js
+```
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/devisaipriya-06/HomeValue-prediction.git
+```
+
+### 2. Open the Project Folder
+
+```bash
+cd HomeValue-prediction
+```
+
+### 3. Create a Virtual Environment
+
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python app.py
 ```
 
-5. Open the customer website: `http://127.0.0.1:5000`
-6. Admin page: `http://127.0.0.1:5000/admin/login`
+### 4. Activate the Virtual Environment
 
-## Initial local admin login
-- Username: `admin`
-- Password: `HomeValue@2026`
-
-Change these before using the website publicly. Set environment variables before starting Flask:
+**Windows PowerShell:**
 
 ```powershell
-$env:ADMIN_USERNAME="your-admin-name"
-$env:ADMIN_PASSWORD="your-strong-password"
-$env:SECRET_KEY="a-long-random-secret"
+.\.venv\Scripts\Activate.ps1
+```
+
+### 5. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 6. Run the Application
+
+```bash
 python app.py
 ```
 
-## Contact details currently configured
-- Phone: 9632587410
-- Email: Priya5182@gmail.com (please verify the spelling before public deployment)
-- Address: vjd (please replace with the complete business address)
-- Working hours: Monday – Saturday, 9 AM – 6 PM
+### 7. Open in Browser
 
-You can change these through environment variables `BUSINESS_PHONE`, `BUSINESS_EMAIL`, and `BUSINESS_ADDRESS`.
+```text
+http://127.0.0.1:5000
+```
 
-## Important estimate limitations
-The budget breakdown is a transparent early-planning allocation using percentage assumptions. It is **not** a verified bill of quantities, material brand recommendation, live market quote or contractor offer. Actual prices depend on local supplier rates, quantities, quality/brand, design drawings, labour, taxes, transport and site conditions. A site visit and local quotations are needed before committing money. The app does not produce an unsupported current market valuation for existing properties; reliable valuation needs verified comparable sales/listings for the exact locality.
+## 🔑 Admin Dashboard
 
-Design gallery photos are inspiration references loaded from Unsplash. They are not photographs of a promised completed project and do not imply supplier or contractor affiliation.
+Open:
 
-## Customer account note
-Guest enquiries are saved and their summary is shown immediately. An enquiry submitted as a guest is not automatically attached to a later-created customer account. To have future enquiries listed under **My Enquiries**, log in before submitting them.
+```text
+http://127.0.0.1:5000/admin/login
+```
 
-## Google sign-in setup (optional)
-Email/password works immediately. To enable Google sign-in, create OAuth credentials in Google Cloud Console, add the authorized redirect URI `http://127.0.0.1:5000/login/google/callback`, then set these PowerShell variables before running the app:
+Use the locally configured admin credentials. Change the default credentials before deployment.
+
+## 🔗 Google Login Setup
+
+Google sign-in requires OAuth credentials from Google Cloud Console.
+
+Configure these environment variables:
 
 ```powershell
 $env:GOOGLE_CLIENT_ID="your-google-client-id"
 $env:GOOGLE_CLIENT_SECRET="your-google-client-secret"
-python app.py
 ```
 
-For a deployed website, use your real HTTPS domain as the authorized redirect URI. Until credentials are configured, the Google button explains that setup is needed and email/password login remains available.
+Configure the authorized redirect URI:
+
+```text
+http://127.0.0.1:5000/login/google/callback
+```
+
+## 📌 Important Notes
+
+- Construction and renovation budgets are indicative planning estimates, not confirmed contractor quotations.
+- Actual material quantities and costs depend on property dimensions, location, design, and current supplier rates.
+- Property price estimates should be verified against local market data and professional assessments.
+- Google login works only after OAuth credentials are configured.
+
+## 🚀 Future Enhancements
+
+- Live property market data integration.
+- More detailed material quantity and cost estimation.
+- Advanced AI-based interior design recommendations.
+- Online consultation and booking features.
+- Deployment to a cloud hosting platform.
+
+## 👩‍💻 Developer
+
+**Varada Devi Sai Priya**
+
+B.Tech – Computer Science and Engineering
+
+GitHub: [devisaipriya-06](https://github.com/devisaipriya-06)
